@@ -44,9 +44,9 @@ $BlobName = "file1.csv"
 
 # Destination Tenant 2
 
-$DestinationStorageAccount = "TARGET_STORAGE_ACCOUNT"
+$DestinationStorageAccount = "targetrehydstorage219"
 
-$DestinationContainer = "archive-copy"
+$DestinationContainer = "targetcontainer"
 
 
 
@@ -147,17 +147,24 @@ Write-Output $DestinationUrl
 Write-Output "Logging AzCopy into Tenant 1"
 
 
-
 $env:AZCOPY_TENANT_ID = $Tenant1Id
-
-
+$env:AZCOPY_SPA_APPLICATION_ID = $ClientId
+$env:AZCOPY_SPA_CLIENT_SECRET = $ClientSecret
 
 & $AzCopy login `
+    --service-principal `
+    --tenant-id $Tenant1Id `
+    --application-id $ClientId
+
+
+
+
+<#& $AzCopy login `
     --service-principal `
     --application-id $ClientId `
     --tenant-id $Tenant1Id `
     --service-principal-client-secret $ClientSecret
-
+#>
 
 
 if($LASTEXITCODE -ne 0)
