@@ -12,6 +12,7 @@
 # Execution:
 # Azure Automation Hybrid Worker
 #
+### THIS script is working and it has been tested
 ############################################################
 
 
