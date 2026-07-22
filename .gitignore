@@ -1,6 +1,18 @@
-# Terraform
-**/.terraform/*
+# Terraform working directory
+**/.terraform/
+
+# Terraform state files
 *.tfstate
 *.tfstate.*
+.terraform.tfstate.lock.info
+
+# Crash logs
 crash.log
 crash.*.log
+
+# Terraform variable files containing secrets
+*.tfvars
+*.tfvars.json
+
+# Keep provider lock file
+!.terraform.lock.hcl
